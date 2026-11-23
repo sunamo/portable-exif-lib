@@ -1,7 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <!-- Third-party sources are kept as published; style rules of this workspace do not apply to them. -->
+    <NoWarn>$(NoWarn);IDE0060</NoWarn>
   </PropertyGroup>
 </Project>
