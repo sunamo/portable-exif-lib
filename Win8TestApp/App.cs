@@ -29,7 +29,6 @@ namespace Win8TestApp
         /// </summary>
         public App()
         {
-            this.InitializeComponent();
             this.Suspending += OnSuspending;
         }
 
@@ -61,13 +60,8 @@ namespace Win8TestApp
 
             if (rootFrame.Content == null)
             {
-                // When the navigation stack isn't restored navigate to the first page,
-                // configuring the new page by passing required information as a navigation
-                // parameter
-                if (!rootFrame.Navigate(typeof(MainPage), args.Arguments))
-                {
-                    throw new Exception("Failed to create initial page");
-                }
+                // Pages are built in code, so they are assigned directly instead of navigated to
+                rootFrame.Content = new MainPage();
             }
             // Ensure the current window is active
             Window.Current.Activate();

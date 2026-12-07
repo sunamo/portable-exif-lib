@@ -26,8 +26,14 @@ namespace WP8TestApp
             // Global handler for uncaught exceptions.
             UnhandledException += Application_UnhandledException;
 
-            // Standard XAML initialization
-            InitializeComponent();
+            // Application resources and lifetime events
+            Resources.Add("LocalizedStrings", new LocalizedStrings());
+            var lifetime = new PhoneApplicationService();
+            lifetime.Launching += Application_Launching;
+            lifetime.Closing += Application_Closing;
+            lifetime.Activated += Application_Activated;
+            lifetime.Deactivated += Application_Deactivated;
+            ApplicationLifetimeObjects.Add(lifetime);
 
             // Phone-specific initialization
             InitializePhoneApplication();
@@ -122,6 +128,10 @@ namespace WP8TestApp
 
             // Handle reset requests for clearing the backstack
             RootFrame.Navigated += CheckForResetNavigation;
+
+            // Pages are built in code, so the first one is assigned directly instead of navigated to
+            RootFrame.Content = new MainPage();
+            RootVisual = RootFrame;
 
             // Ensure we don't initialize again
             phoneApplicationInitialized = true;

@@ -19,7 +19,7 @@ namespace WP8TestApp
         // Constructor
         public MainPage()
         {
-            InitializeComponent();
+            BuildUi();
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)
