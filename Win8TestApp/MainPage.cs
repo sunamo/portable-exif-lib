@@ -18,7 +18,7 @@ namespace Win8TestApp
     {
         public MainPage()
         {
-            this.InitializeComponent();
+            this.BuildUi();
         }
 
         /// <summary>
